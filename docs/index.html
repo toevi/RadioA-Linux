@@ -477,5 +477,17 @@ sha256sum -c SHA256SUMS --ignore-missing</pre>
 </footer>
 
 <script src="vu-live.js?v=1"></script>
+<script>
+// Lazy-loaded images above the footer grow during a smooth scroll and push the target down,
+// so jump instantly and re-aim a few times until the layout settles.
+document.querySelectorAll('a[href="#contact"]').forEach(function (a) {
+  a.addEventListener('click', function (e) {
+    var t = document.getElementById('contact'); if (!t) return;
+    e.preventDefault(); history.replaceState(null, '', '#contact');
+    var go = function () { t.scrollIntoView({ behavior: 'instant', block: 'start' }); };
+    go(); [150, 400, 800, 1500].forEach(function (ms) { setTimeout(go, ms); });
+  });
+});
+</script>
 </body>
 </html>
